@@ -1,6 +1,6 @@
 # HausDex
 
-> HausDex ist eine App von Dexware. Digitale Hausakte: Rechnungen per KI ablegen, Wartung und Garantie mit Erinnerung, Handwerker tragen selbst ein. Gratis: 1 Objekt, 25 Einträge. HausDex kommt bald zu Google Play. Pro 4,99 € im Monat oder 39,99 € im Jahr.
+> HausDex ist eine App von Dexware. Digitale Hausakte: Rechnungen per KI ablegen, Wartung und Garantie mit Erinnerung, Handwerker tragen selbst ein. Gratis: 1 Objekt, 25 Einträge. Android-App bei Google Play, für iPhone und iPad bald. Pro 4,99 € im Monat oder 39,99 € im Jahr.
 
 Sachliche Kurzinfo für Sprachmodelle und Suchdienste. Maßgeblich sind die Angaben auf https://hausdex.dexware.app/. Anbieter: Dexware (https://dexware.app/), Kontakt: support@dexware.app.
 
@@ -34,6 +34,7 @@ Für Haus- und Wohnungseigentümer.
 - [Startseite](https://hausdex.dexware.app/): Funktionen, Preise, häufige Fragen
 - [Preise](https://hausdex.dexware.app/#preise): Gratis und Pro
 - [Häufige Fragen](https://hausdex.dexware.app/#faq)
+- [Google Play](https://play.google.com/store/apps/details?id=com.hausdex.app): Android-App
 - [Dexware](https://dexware.app/): alle Apps von Dexware
 
 ## Rechtliches
