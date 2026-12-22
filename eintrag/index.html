@@ -12,20 +12,21 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
   <link rel="canonical" href="https://hausdex.dexware.app/eintrag/index.html" />
   <style>:root{--bg:#0B0D1A;--surface:#151829;--border:#272B47;--text:#EEF0FB;--muted:#9CA0BD;--accent:#818CF8;--window:#FBBF24;--link:#A5B4FC}
+@font-face{font-family:Inter;src:url('/assets/inter-latin-var.woff2') format('woff2');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(760px 420px at 50% -160px,rgba(99,102,241,.3),transparent 70%) no-repeat var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
 .wrap{max-width:780px;margin:0 auto;padding:0 20px 64px}
 header{padding:26px 0;display:flex;align-items:center;gap:12px}
 header img{width:38px;height:38px;border-radius:10px}
-.brand{font-size:18px;font-weight:800;letter-spacing:-.3px;color:var(--text);text-decoration:none}.brand b{color:var(--window)}
+.brand{font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--text);text-decoration:none}.brand b{color:var(--accent);font-weight:inherit}
 a{color:var(--link)}
-h1{font-size:clamp(24px,5vw,30px);font-weight:800;letter-spacing:-.5px;margin:14px 0 6px}
+h1{font-size:clamp(28px,6vw,40px);font-weight:760;letter-spacing:-.03em;line-height:1.1;text-wrap:balance;margin:14px 0 10px}
 h2{font-size:18px;font-weight:700;margin:28px 0 8px}
 h3{font-size:15px;font-weight:700;margin:16px 0 6px}
 p{font-size:15px;margin-bottom:8px}
 ul{margin:8px 0 8px 22px}li{font-size:15px;margin-bottom:5px}
 .stand{color:var(--muted);font-size:13px;margin-bottom:6px}
-.note{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;margin:16px 0;font-size:14px;color:var(--muted)}
+.note{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:14px;color:var(--muted)}
 table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--muted);font-weight:600}
 nav.legal{margin-top:40px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}nav.legal a{margin-right:14px}
 @media (max-width:520px){table,thead,tbody,tr,th,td{display:block}thead{display:none}td{border:0;padding:2px 0}tr{border-bottom:1px solid var(--border);padding:8px 0}}label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}input,select,textarea{display:block;width:100%;margin-top:4px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:11px 12px;font-size:16px;font-family:inherit}
