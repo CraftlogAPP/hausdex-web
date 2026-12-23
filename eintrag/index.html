@@ -99,13 +99,17 @@ header label{margin:0 0 0 auto;font-weight:400}header select{margin:0;width:auto
   function t(k){return X[k]||DE[k];}
   // Währung des Haushalts neben dem Betrag; die deutsche Seite bleibt wie bisher
   var WAEHRUNG={CH:'CHF',LI:'CHF',GB:'GBP',CZ:'CZK',DK:'DKK',HU:'HUF',NO:'NOK',PL:'PLN',RO:'RON',SE:'SEK'};
+  // Rechtsseiten, die es in jeder Sprache gibt (gleiche Anker wie auf Deutsch)
+  var SEITE={impressum:'imprint',datenschutz:'privacy',loeschen:'delete-account'};
   function zeige(){
     var de=sprache==='de';
     document.documentElement.lang=sprache;
     document.documentElement.className=/^(pl|cs|hu|ro|bg)$/.test(sprache)?'sys':'';
     document.title=de?DE.titel:t('titel')+' — HausDex';
     texte.forEach(function(e){var k=e.getAttribute('data-t'),v=t(k);
-      if(!de&&e.tagName==='A')v+=' (DE)'; // diese Seiten gibt es nur auf Deutsch
+      if(e.tagName==='A'){var h=e.getAttribute('data-de')||e.getAttribute('href');e.setAttribute('data-de',h);
+        e.setAttribute('href',de||!SEITE[k]?h:h.replace(/^\/[a-z-]+\.html/,'/'+sprache+'/'+SEITE[k]+'.html'));
+        if(!de&&!SEITE[k])v+=' (DE)';} // die AGB gibt es vorerst nur auf Deutsch
       if(!de&&land&&(k==='betrag'||k==='lohn'))v+=' – '+(WAEHRUNG[land]||'EUR');
       e.textContent=v;});
     bsp.forEach(function(e){e.placeholder=t(e.getAttribute('data-p'));});
