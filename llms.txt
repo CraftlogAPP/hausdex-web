@@ -26,6 +26,7 @@ Für Haus- und Wohnungseigentümer.
 - Was sieht der Handwerker über den Link? Nur den Namen deines Objekts und ein Formular für seine Arbeit. Deine Akte, andere Einträge oder Belege sieht er nicht. Der Link gilt 7 Tage und für einen einzigen Eintrag.
 - Wie funktioniert die KI-Auslese? Du fotografierst eine Rechnung oder wählst ein PDF. Die Datei geht verschlüsselt über unseren Server zur Auslese an Anthropic (USA). Unser Server speichert sie dabei nicht, und nach Auskunft des Anbieters werden die Inhalte nicht zum Training verwendet; zurück kommt nur das Ergebnis.
 - Ersetzt HausDex den Steuerberater? Nein. Der Steuer-Helfer fasst deine Rechnungen zusammen und rechnet die Ermäßigung nach § 35a EStG überschlägig — eine Hilfe für die Steuererklärung, keine Beratung.
+- In welchen Sprachen gibt es HausDex? In 14 Sprachen: Deutsch, Englisch, Französisch, Italienisch, Niederländisch, Polnisch, Tschechisch, Ungarisch, Rumänisch, Bulgarisch, Finnisch, Schwedisch, Norwegisch und Dänisch. Jeder im Haushalt stellt sie an seinem Handy unter „Mehr“ → „Einstellungen“ → „Sprache“ ein. Hauspass, Notfall-Karte und die Seite für den Handwerker richten sich nach dem Land, in dem dein Haus steht. Bei einem Haus in Deutschland oder Österreich sind sie also immer deutsch. Was du selbst einträgst, übersetzt die App nicht.
 - Funktioniert HausDex ohne Netz? Ja. Alles liegt auch auf dem Handy und wird abgeglichen, sobald wieder Netz da ist — praktisch im Keller oder auf dem Dachboden.
 - Alle Antworten: https://hausdex.dexware.app/#faq
 
