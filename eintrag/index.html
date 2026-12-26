@@ -89,7 +89,7 @@ header label{margin:0 0 0 auto;font-weight:400}header select{margin:0;width:auto
   var DE={titel:document.title,moment:'Einen Moment …',sendet:'Wird gesendet …',fuer:'Für: „{haus}“ · ohne Anmeldung, dauert eine Minute.',
     unvollstaendig:'Dieser Link ist unvollständig. Bitte den ganzen Link aus der Nachricht öffnen.',benutzt:'Über diesen Link wurde bereits eingetragen. Danke!',
     abgelaufen:'Dieser Link ist abgelaufen. Bitte um einen neuen Link.',ungueltig:'Dieser Link ist ungültig.',netz:'Verbindung fehlgeschlagen. Bitte später erneut versuchen.',
-    linkWeg:'Dieser Link ist ungültig, abgelaufen oder wurde schon benutzt.',dateiSchlecht:'Eine Datei ist zu groß oder kein Bild/PDF.',betragSchlecht:'Bitte den Betrag prüfen.',
+    linkWeg:'Dieser Link ist ungültig, abgelaufen oder wurde schon benutzt.',dateiSchlecht:'Eine Datei ist zu groß oder kein Bild/PDF.',betragSchlecht:'Bitte den Betrag prüfen.',datumSchlecht:'Bitte das Datum prüfen. Möglich sind Tage vom {von} bis heute.',
     zuViele:'Höchstens 3 Dateien.',pflicht:'Bitte Firma und Leistung ausfüllen.',fehler:'Das hat nicht geklappt: ',
     pdfGross:'PDF zu groß (max. 1,5 MB)',bildKaputt:'Bild nicht lesbar',dateiKaputt:'Datei nicht lesbar',sprache:'Sprache',haeuser:{}};
   var X=DE,sprache='de',stand={k:'moment'},land='',laedt=null;
@@ -123,14 +123,20 @@ header label{margin:0 0 0 auto;font-weight:400}header select{margin:0;width:auto
   }
   function stelle(l){
     if(l==='de'||!$('sprache').querySelector('option[value="'+l+'"]')){X=DE;sprache='de';zeige();return Promise.resolve();}
-    laedt=laedt||new Promise(function(ja,nein){var s=document.createElement('script');s.src='/eintrag/texte.js?v=1';s.onload=ja;s.onerror=function(){laedt=null;s.remove();nein();};document.head.appendChild(s);});
+    laedt=laedt||new Promise(function(ja,nein){var s=document.createElement('script');s.src='/eintrag/texte.js?v=2';s.onload=ja;s.onerror=function(){laedt=null;s.remove();nein();};document.head.appendChild(s);});
     return laedt.then(function(){X=window.HD_TEXTE[l];sprache=l;zeige();},function(){zeige();}); // ohne Netz bleibt die bisherige Sprache
   }
   $('sprache').addEventListener('change',function(e){stelle(e.target.value);});
   function err(k){stand={fehler:k};zeige();}
   function rpc(fn,body){return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||('HTTP '+r.status));return j;});});}
-  var today=new Date();today=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
-  document.querySelector('[name=date]').value=today;
+  // Tag in Ortszeit, zurueck = so viele Tage davor
+  function tag(zurueck){var d=new Date();d.setHours(12);d.setDate(d.getDate()-zurueck);return d;}
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  document.querySelector('[name=date]').value=iso(tag(0));
+  // Der Server nimmt Tage bis 3650 Tage zurück. Alles andere setzt er still auf heute, deshalb fragt die Seite vorher nach.
+  var AELTESTER=3649;
+  function datumOk(v){return /^\d{4}-\d\d-\d\d$/.test(v||'')&&v>=iso(tag(AELTESTER))&&v<=iso(tag(0));}
+  function datumText(){return t('datumSchlecht').replace('{von}',function(){return tag(AELTESTER).toLocaleDateString(sprache==='en'?'en-GB':sprache,{day:'numeric',month:'long',year:'numeric'}).replace(/^1 /,sprache==='fr'?'1er ':'1 ');});}
   stelle((location.hash.match(/[#&]l=([a-z]{2})(?![A-Za-z])/)||[])[1]||'de').then(function(){
     if(!token){err('unvollstaendig');return;}
     rpc('craftsman_link_info',{p_token:token}).then(function(i){
@@ -147,11 +153,12 @@ header label{margin:0 0 0 auto;font-weight:400}header select{margin:0;width:auto
   $('f').addEventListener('submit',function(e){e.preventDefault();var fd=new FormData(e.target);var files=[].slice.call(e.target.files.files||[],0,3);
     // Unlesbarer Betrag: nachfragen statt ihn still wegzulassen
     if(['cost_total','cost_labor'].some(function(k){return (fd.get(k)||'').trim()&&!num(fd.get(k));})){alert(t('betragSchlecht'));return;}
+    if(!datumOk(fd.get('date'))){alert(datumText());return;}
     $('send').disabled=true;$('send').textContent=t('sendet');
     Promise.all(files.map(readFile)).then(function(list){
       return rpc('craftsman_submit',{p_token:token,p:{company:fd.get('company'),person:fd.get('person'),title:fd.get('title'),kind:fd.get('kind'),date:fd.get('date'),warranty_until:fd.get('warranty_until'),cost_total:num(fd.get('cost_total')),cost_labor:num(fd.get('cost_labor')),description:fd.get('description'),files:list}});
     }).then(function(){$('f').style.display='none';stand={};zeige();$('ok').style.display='block';window.scrollTo(0,0);})
-    .catch(function(x){$('send').disabled=false;$('send').textContent=t('eintragen');var m=String(x&&x.message||x);var T={'link invalid':'linkWeg','bad file':'dateiSchlecht','bad amount':'betragSchlecht','too many files':'zuViele','title and company required':'pflicht'};alert(T[m]?t(T[m]):(t('fehler')+m));});
+    .catch(function(x){$('send').disabled=false;$('send').textContent=t('eintragen');var m=String(x&&x.message||x);if(m==='bad date'){alert(datumText());return;}var T={'link invalid':'linkWeg','bad file':'dateiSchlecht','bad amount':'betragSchlecht','too many files':'zuViele','title and company required':'pflicht'};alert(T[m]?t(T[m]):(t('fehler')+m));});
   });
 })();
 </script>
